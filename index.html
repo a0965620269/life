@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生模擬器 - 模擬你的未來</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 人生模擬器</h1>
+            <p>輸入你的目標，AI 將模擬可能的未來</p>
+        </header>
+
+        <main>
+            <!-- 左側：輸入表單 -->
+            <section class="input-section">
+                <div class="form-card">
+                    <h2>📝 輸入你的信息</h2>
+                    
+                    <div class="form-group">
+                        <label for="age">現在年齡:</label>
+                        <input type="number" id="age" min="1" max="100" value="25" placeholder="例：25">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentStatus">現在的狀況:</label>
+                        <textarea id="currentStatus" placeholder="例：大學畢業，在科技公司工作3年，有100萬儲蓄，未婚" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goals">人生目標 (每行一個):</label>
+                        <textarea id="goals" placeholder="例：&#10;成為主管&#10;存到1000萬&#10;結婚生子&#10;創業成功" rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="years">模擬年數:</label>
+                        <select id="years">
+                            <option value="5">5年</option>
+                            <option value="10" selected>10年</option>
+                            <option value="20">20年</option>
+                            <option value="30">30年</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">難度設定:</label>
+                        <select id="difficulty">
+                            <option value="easy">簡單 (好運氣)</option>
+                            <option value="normal" selected>中等 (普通)</option>
+                            <option value="hard">困難 (挑戰)</option>
+                        </select>
+                    </div>
+
+                    <button id="simulateBtn" class="btn btn-primary">🚀 開始模擬</button>
+                    <button id="clearBtn" class="btn btn-secondary">🗑️ 清除</button>
+                </div>
+            </section>
+
+            <!-- 右側：結果 -->
+            <section class="result-section">
+                <div class="result-card" id="resultCard" style="display: none;">
+                    <h2>📊 模擬結果</h2>
+                    
+                    <div class="result-header">
+                        <h3 id="resultTitle"></h3>
+                        <button id="saveResultBtn" class="btn btn-small">💾 保存結果</button>
+                    </div>
+
+                    <div class="result-stats">
+                        <div class="stat">
+                            <span class="stat-label">最終年齡</span>
+                            <span class="stat-value" id="finalAge"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">目標達成度</span>
+                            <span class="stat-value" id="goalProgress"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">幸福度</span>
+                            <span class="stat-value" id="happiness"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <h3>📅 人生路徑規劃</h3>
+                        <div id="timelineContent"></div>
+                    </div>
+
+                    <div class="goals-outcome">
+                        <h3>🎯 目標達成情況</h3>
+                        <div id="goalsOutcome"></div>
+                    </div>
+
+                    <div class="suggestions">
+                        <h3>💡 建議</h3>
+                        <div id="suggestions"></div>
+                    </div>
+                </div>
+
+                <div class="no-result" id="noResult">
+                    <p>👈 填寫左側表單並點擊「開始模擬」來查看結果</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 歷史記錄 -->
+        <section class="history-section">
+            <h2>📜 模擬歷史</h2>
+            <div class="history-list" id="historyList">
+                <p class="empty-message">還沒有模擬記錄</p>
+            </div>
+        </section>
+
+        <!-- 對比功能 -->
+        <section class="comparison-section" id="comparisonSection" style="display: none;">
+            <h2>🔄 結果對比</h2>
+            <div class="comparison-container" id="comparisonContainer"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
